@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" alt="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer. Languages loaded: Pascal, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online." width="100%">
+  <img src="assets/header-light.svg" alt="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer. Languages loaded: Pascal, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online. AgenticOps: incident resolution." width="100%">
 </picture>
 
 </div>
@@ -10,6 +10,8 @@
 I'm a Staff Software Engineer and have been writing production software since 2002. I hold an M.Sc. in Software Engineering (2007) and an M.Sc. in Artificial Intelligence (2014). The second one dates from before deep learning took over, when AI meant search, planning, knowledge representation and probabilistic reasoning.
 
 These days I work where the two meet: **solid engineering applied to AI systems**, and **AI used to make engineers more effective**. Go is my main language.
+
+At Delivery Hero I lead **AgenticOps**: AI agents that investigate production incidents and help resolve them faster. The team won first place at the company's Vendor AI Hackathon, out of 40 proposals.
 
 ```prolog
 % about.pl
@@ -20,9 +22,10 @@ degree(yusef, msc, artificial_intelligence, 2014).
 
 speaks(yusef, [pascal, c, cpp, php, java, python, go]).
 primary(yusef, go).
+leads(yusef, agentic_ops).
 
 polyglot(X)       :- speaks(X, Ls), length(Ls, N), N >= 6.
-cares_about(yusef, Y) :- member(Y, [distributed_systems, observability, llm_tooling, search, planning]).
+cares_about(yusef, Y) :- member(Y, [distributed_systems, observability, llm_tooling, agentic_ops, search, planning]).
 
 right_tool(Problem, Tool) :-
     member(Problem-Tool, [ routing-a_star, scheduling-constraints,
@@ -46,6 +49,12 @@ right_tool(Problem, Tool) :-
 <a href="https://github.com/yuseferi/envyaml"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/envyaml-dark.svg"><img src="assets/cards/envyaml-light.svg" alt="envyaml: YAML config loader with environment-variable placeholders" width="49%"></picture></a>
 <a href="https://github.com/yuseferi/pausa"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/pausa-dark.svg"><img src="assets/cards/pausa-light.svg" alt="pausa: break reminder app for macOS built with Go and Wails" width="49%"></picture></a>
 
+### AgenticOps, writing & talks
+
+- [**Agentic Ops wins 1st place at Delivery Hero's Vendor AI Hackathon**](https://www.linkedin.com/posts/delivery-hero-se_big-shout-out-to-the-incredible-crowd-attending-activity-7469757050370228224-vQXr): 40 proposals, one team built to accelerate incident resolution
+- [**From a small productivity friction to a weekend open-source project: opencode-litellm**](https://www.linkedin.com/posts/yuseferi_github-yuseferiopencode-litellm-opencode-activity-7454487965944225793-La_J)
+- [**Speaker, HeyAI 2026**](https://heyai.dev/): AI orchestration and agentic workflows for operations at scale
+
 <details>
 <summary><code>(describe 'yusef)</code></summary>
 
@@ -61,6 +70,7 @@ right_tool(Problem, Tool) :-
                 :fluent  (python java php c c++ pascal))
     :focus   (distributed-systems
               llm-tooling
+              agentic-ops
               developer-experience
               classic-ai)
     :belief  "As soon as it works, no one calls it AI anymore."))  ; J. McCarthy

@@ -114,6 +114,8 @@ HEADER_LINES = [
       (" ... ", "comment"), ("2014", "orange")], "n"),
     ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   ", "fg"), ("llm-tooling", "blue"),
       (" ............ ", "comment"), ("online", "green")], "n"),
+    ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   ", "fg"), ("agentic-ops", "blue"),
+      (" ........... ", "comment"), ("incident resolution", "yellow")], "n"),
     ([("> ", "cyan"), ("ready", "green", True)], "r"),
 ]
 
@@ -173,7 +175,7 @@ def header(theme_name):
                 f'style="animation-delay:{fmt(delay + dur)}s"/>'
             )
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer. Languages loaded: Pascal, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online.">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer. Languages loaded: Pascal, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online. AgenticOps: incident resolution.">
 <defs><style>{"".join(css)}</style>{defs}</defs>
 {shapes}
 {title_el}
