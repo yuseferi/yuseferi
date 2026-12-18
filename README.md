@@ -11,7 +11,7 @@ I'm a Staff Software Engineer and have been writing production software since 20
 
 These days I work where the two meet: **solid engineering applied to AI systems**, and **AI used to make engineers more effective**. Go is my main language.
 
-At Delivery Hero I lead **AgenticOps**, an AI agent orchestrator. The team won first place at the company's Vendor AI Hackathon, out of 40 proposals, with a project that accelerates incident resolution.
+At Delivery Hero I designed **AgenticOps**, an AI agent orchestrator, and I lead its engineering. The team won first place at the company's Vendor AI Hackathon, out of 40 proposals, with a project that accelerates incident resolution.
 
 ```prolog
 % about.pl
@@ -22,7 +22,8 @@ degree(yusef, msc, artificial_intelligence, 2014).
 
 speaks(yusef, [pascal, c, cpp, php, java, python, go]).
 primary(yusef, go).
-leads(yusef, agentic_ops).   % an AI agent orchestrator
+designed(yusef, agentic_ops).   % an AI agent orchestrator
+leads_engineering(yusef, agentic_ops).
 
 polyglot(X)       :- speaks(X, Ls), length(Ls, N), N >= 6.
 cares_about(yusef, Y) :- member(Y, [distributed_systems, observability, llm_tooling, agentic_ops, search, planning]).
