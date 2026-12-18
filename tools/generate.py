@@ -55,7 +55,7 @@ def fmt(x):
 
 HEADER_LINES = [
     # (text, style) style: n normal, d dim, a active, h highlight
-    ("YUSEF-OS v2000.26   (c) 2000-2026", "h"),
+    ("YUSEF-OS v2002.26   (c) 2002-2026", "h"),
     ("$ boot --profile yuseferi", "n"),
     ("[ OK ]   lang/pascal-delphi", "d"),
     ("[ OK ]   lang/c-cpp", "d"),

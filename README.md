@@ -7,14 +7,14 @@
 
 </div>
 
-I'm a Staff Software Engineer and have been writing production software since 2000. I hold an M.Sc. in Artificial Intelligence (2014), from before deep learning took over, when AI meant search, planning, knowledge representation and probabilistic reasoning.
+I'm a Staff Software Engineer and have been writing production software since 2002. I hold an M.Sc. in Artificial Intelligence (2014), from before deep learning took over, when AI meant search, planning, knowledge representation and probabilistic reasoning.
 
 These days I work where the two meet: **solid engineering applied to AI systems**, and **AI used to make engineers more effective**. Go is my main language.
 
 ```prolog
 % about.pl
 engineer(yusef).
-since(yusef, 2000).
+since(yusef, 2002).
 degree(yusef, msc, artificial_intelligence, 2014).
 
 speaks(yusef, [pascal, delphi, c, cpp, php, java, python, go]).
@@ -53,7 +53,7 @@ right_tool(Problem, Tool) :-
 (defparameter *yusef*
   '(:name    "Yusef Mohamadi"
     :role    staff-software-engineer
-    :since   2000
+    :since   2002
     :degree  (:msc "Artificial Intelligence" :year 2014)
     :languages (:active  (go)
                 :fluent  (python java php c c++ pascal delphi))
@@ -82,7 +82,7 @@ right_tool(Problem, Tool) :-
 ```text
 $ finger yusef
 Login: yuseferi                   Name: Yusef Mohamadi
-Plan:  Staff Software Engineer. Building since 2000. M.Sc. AI 2014.
+Plan:  Staff Software Engineer. Building since 2002. M.Sc. AI 2014.
 Link:  https://www.linkedin.com/in/yuseferi/
 Code:  https://github.com/yuseferi
 ```
