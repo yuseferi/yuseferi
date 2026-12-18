@@ -63,6 +63,7 @@ HEADER_LINES = [
     ("[ OK ]   lang/java", "d"),
     ("[ OK ]   lang/python ............ classic AI, ML", "n"),
     ("[ACTIVE] lang/go ................ primary", "a"),
+    ("[ OK ]   degree/msc-software-engineering ..... 2007", "n"),
     ("[ OK ]   degree/msc-artificial-intelligence ... 2014", "n"),
     ("[ OK ]   llm-tooling ............ online", "n"),
     ("> ready", "h"),
@@ -71,7 +72,7 @@ HEADER_LINES = [
 
 def header(theme_name):
     t = THEMES[theme_name]
-    W, H = 900, 360
+    W, H = 900, 384
     cw = 8.4  # character width at font-size 14
     fs = 14
     x0, y0, lh = 44, 62, 24
@@ -130,7 +131,7 @@ def header(theme_name):
         )
         glow_attr = ' filter="url(#glow)"'
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer. Languages loaded: Pascal/Delphi, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Artificial Intelligence 2014. LLM tooling online.">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer. Languages loaded: Pascal/Delphi, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online.">
 <defs>
 <style>{"".join(css)}</style>
 {glow}

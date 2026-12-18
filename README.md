@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" alt="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer. Languages loaded: Pascal/Delphi, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Artificial Intelligence 2014. LLM tooling online." width="100%">
+  <img src="assets/header-light.svg" alt="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer. Languages loaded: Pascal/Delphi, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online." width="100%">
 </picture>
 
 </div>
 
-I'm a Staff Software Engineer and have been writing production software since 2002. I hold an M.Sc. in Artificial Intelligence (2014), from before deep learning took over, when AI meant search, planning, knowledge representation and probabilistic reasoning.
+I'm a Staff Software Engineer and have been writing production software since 2002. I hold an M.Sc. in Software Engineering (2007) and an M.Sc. in Artificial Intelligence (2014). The second one dates from before deep learning took over, when AI meant search, planning, knowledge representation and probabilistic reasoning.
 
 These days I work where the two meet: **solid engineering applied to AI systems**, and **AI used to make engineers more effective**. Go is my main language.
 
@@ -15,6 +15,7 @@ These days I work where the two meet: **solid engineering applied to AI systems*
 % about.pl
 engineer(yusef).
 since(yusef, 2002).
+degree(yusef, msc, software_engineering, 2007).
 degree(yusef, msc, artificial_intelligence, 2014).
 
 speaks(yusef, [pascal, delphi, c, cpp, php, java, python, go]).
@@ -54,7 +55,8 @@ right_tool(Problem, Tool) :-
   '(:name    "Yusef Mohamadi"
     :role    staff-software-engineer
     :since   2002
-    :degree  (:msc "Artificial Intelligence" :year 2014)
+    :degrees ((:msc "Software Engineering"     :year 2007)
+              (:msc "Artificial Intelligence"  :year 2014))
     :languages (:active  (go)
                 :fluent  (python java php c c++ pascal delphi))
     :focus   (distributed-systems
@@ -82,7 +84,7 @@ right_tool(Problem, Tool) :-
 ```text
 $ finger yusef
 Login: yuseferi                   Name: Yusef Mohamadi
-Plan:  Staff Software Engineer. Building since 2002. M.Sc. AI 2014.
+Plan:  Staff Software Engineer. Building since 2002. M.Sc. SE 2007, M.Sc. AI 2014.
 Link:  https://www.linkedin.com/in/yuseferi/
 Code:  https://github.com/yuseferi
 ```
