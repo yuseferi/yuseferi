@@ -15,28 +15,44 @@ CARDS = os.path.join(ASSETS, "cards")
 
 FONT = "'SF Mono','JetBrains Mono',Menlo,Consolas,'DejaVu Sans Mono','Liberation Mono',monospace"
 
+# Atom One Dark / One Light palettes
 THEMES = {
     "dark": {
-        "bg": "#0c0a06",
-        "bezel": "#2a2113",
-        "fg": "#ffb000",
-        "dim": "#a06d00",
-        "faint": "#5a3d00",
-        "hi": "#ffd37a",
-        "glow": True,
-        "scan": 0.22,
+        "bg": "#282c34",
+        "titlebar": "#21252b",
+        "border": "#181a1f",
+        "line": "#2c313c",
+        "fg": "#abb2bf",
+        "comment": "#5c6370",
+        "red": "#e06c75",
+        "green": "#98c379",
+        "yellow": "#e5c07b",
+        "blue": "#61afef",
+        "magenta": "#c678dd",
+        "cyan": "#56b6c2",
+        "orange": "#d19a66",
+        "wall": "#3e4451",
     },
     "light": {
-        "bg": "#f4efdc",
-        "bezel": "#cfc6a6",
-        "fg": "#1d5c2b",
-        "dim": "#5f8a68",
-        "faint": "#a9bda9",
-        "hi": "#0b3d18",
-        "glow": False,
-        "scan": 0.06,
+        "bg": "#fafafa",
+        "titlebar": "#eaeaeb",
+        "border": "#dbdbdc",
+        "line": "#f0f0f1",
+        "fg": "#383a42",
+        "comment": "#a0a1a7",
+        "red": "#e45649",
+        "green": "#50a14f",
+        "yellow": "#c18401",
+        "blue": "#4078f2",
+        "magenta": "#a626a4",
+        "cyan": "#0184bc",
+        "orange": "#986801",
+        "wall": "#d9d9dc",
     },
 }
+
+DOTS = ("#ff5f56", "#ffbd2e", "#27c93f")
+LANG_COLORS = {"Go": "#00ADD8", "TypeScript": "#3178c6"}
 
 
 def write(path, content):
@@ -49,39 +65,70 @@ def fmt(x):
     return ("%.3f" % x).rstrip("0").rstrip(".")
 
 
+def tspans(segs, t):
+    out = []
+    for seg in segs:
+        text, color = seg[0], seg[1]
+        bold = len(seg) > 2 and seg[2]
+        extra = ' font-weight="bold"' if bold else ""
+        out.append(f'<tspan fill="{t[color]}"{extra}>{escape(text)}</tspan>')
+    return "".join(out)
+
+
+def window(t, W, H, bar, rx=12):
+    """Rounded window with a macOS-style title bar. Returns (defs, shapes)."""
+    defs = f'<clipPath id="win"><rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="{rx}"/></clipPath>'
+    dots = "".join(
+        f'<circle cx="{20 + i * 20}" cy="{bar / 2}" r="6" fill="{c}"/>' for i, c in enumerate(DOTS)
+    )
+    shapes = (
+        f'<g clip-path="url(#win)">'
+        f'<rect width="{W}" height="{H}" fill="{t["bg"]}"/>'
+        f'<rect width="{W}" height="{bar}" fill="{t["titlebar"]}"/>'
+        f'<rect y="{bar - 1}" width="{W}" height="1" fill="{t["border"]}"/>'
+        f"{dots}</g>"
+        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="{rx}" fill="none" stroke="{t["border"]}" stroke-width="1"/>'
+    )
+    return defs, shapes
+
+
 # --------------------------------------------------------------------------
 # Header
 # --------------------------------------------------------------------------
 
+# each line: (segments, kind). kind: n normal, a active (highlighted), r ready (cursor)
 HEADER_LINES = [
-    # (text, style) style: n normal, d dim, a active, h highlight
-    ("YUSEF-OS v2002.26   (c) 2002-2026", "h"),
-    ("$ boot --profile yuseferi", "n"),
-    ("[ OK ]   lang/pascal-delphi", "d"),
-    ("[ OK ]   lang/c-cpp", "d"),
-    ("[ OK ]   lang/php", "d"),
-    ("[ OK ]   lang/java", "d"),
-    ("[ OK ]   lang/python ............ classic AI, ML", "n"),
-    ("[ACTIVE] lang/go ................ primary", "a"),
-    ("[ OK ]   degree/msc-software-engineering ..... 2007", "n"),
-    ("[ OK ]   degree/msc-artificial-intelligence ... 2014", "n"),
-    ("[ OK ]   llm-tooling ............ online", "n"),
-    ("> ready", "h"),
+    ([("YUSEF-OS", "magenta", True), (" v2002.26", "orange"), ("   ", "fg"), ("(c) 2002-2026", "comment")], "n"),
+    ([("$ ", "green"), ("boot", "blue"), (" --profile", "cyan"), (" yuseferi", "yellow")], "n"),
+    ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   lang/", "comment"), ("pascal-delphi", "blue")], "n"),
+    ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   lang/", "comment"), ("c-cpp", "blue")], "n"),
+    ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   lang/", "comment"), ("php", "blue")], "n"),
+    ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   lang/", "comment"), ("java", "blue")], "n"),
+    ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   lang/", "comment"), ("python", "blue"),
+      (" ............ ", "comment"), ("classic AI, ML", "yellow")], "n"),
+    ([("[", "comment"), ("ACTIVE", "green", True), ("]", "comment"), (" lang/", "comment"), ("go", "blue", True),
+      (" ................ ", "comment"), ("primary", "yellow", True)], "a"),
+    ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   degree/", "comment"), ("msc-software-engineering", "blue"),
+      (" ..... ", "comment"), ("2007", "orange")], "n"),
+    ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   degree/", "comment"), ("msc-artificial-intelligence", "blue"),
+      (" ... ", "comment"), ("2014", "orange")], "n"),
+    ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   ", "fg"), ("llm-tooling", "blue"),
+      (" ............ ", "comment"), ("online", "green")], "n"),
+    ([("> ", "cyan"), ("ready", "green", True)], "r"),
 ]
 
 
 def header(theme_name):
     t = THEMES[theme_name]
-    W, H = 900, 384
-    cw = 8.4  # character width at font-size 14
-    fs = 14
-    x0, y0, lh = 44, 62, 24
-    start, per_line = 0.5, 0.55
+    bar = 38
+    cw, fs, lh = 8.4, 14, 24
+    x0, y0 = 28, bar + 36
+    W = 900
+    H = y0 + (len(HEADER_LINES) - 1) * lh + 26
+    start, per_line = 0.5, 0.5
 
     css = [
         f"text{{font-family:{FONT};font-size:{fs}px;white-space:pre}}",
-        ".n{fill:%s}.d{fill:%s}.h{fill:%s;font-weight:bold}.a{fill:%s;font-weight:bold}"
-        % (t["fg"], t["dim"], t["hi"], t["hi"]),
         "@keyframes reveal{from{transform:translateX(0)}to{transform:translateX(100%)}}",
         "@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}",
         "@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}",
@@ -90,65 +137,48 @@ def header(theme_name):
         "@media (prefers-reduced-motion:reduce){.cover,.cur,.dot{animation:none!important}.cover{display:none}.cur,.dot{opacity:1}}",
     ]
 
-    body = []
-    covers = []
+    defs, shapes = window(t, W, H, bar)
+    title = "yuseferi — zsh — 100×%d" % len(HEADER_LINES)
+    title_el = (
+        f'<text x="{W / 2}" y="{bar / 2 + 5}" text-anchor="middle" fill="{t["comment"]}" '
+        f'style="font-size:13px">{escape(title)}</text>'
+    )
+
+    body, covers = [], []
     n = len(HEADER_LINES)
-    for i, (text, style) in enumerate(HEADER_LINES):
+    for i, (segs, kind) in enumerate(HEADER_LINES):
         y = y0 + i * lh
+        text = "".join(sg[0] for sg in segs)
         tl = len(text) * cw
         delay = start + i * per_line
         dur = max(0.25, min(0.5, len(text) * 0.014))
-        last = i == n - 1
+        line_bg = t["line"] if kind == "a" else t["bg"]
+        if kind == "a":
+            body.append(f'<rect x="0" y="{y - fs - 2}" width="{W}" height="{lh}" fill="{t["line"]}"/>')
         body.append(
-            f'<text class="{style}" x="{x0}" y="{y}" textLength="{fmt(tl)}" lengthAdjust="spacing">{escape(text)}</text>'
+            f'<text x="{x0}" y="{y}" textLength="{fmt(tl)}" lengthAdjust="spacing">{tspans(segs, t)}</text>'
         )
-        # cover rect hides the text, then slides away in character steps
-        cov_w = tl + 6
         covers.append(
-            f'<rect class="cover" x="{x0 - 2}" y="{y - fs}" width="{fmt(cov_w)}" height="{lh - 2}" fill="{t["bg"]}" '
+            f'<rect class="cover" x="{x0 - 2}" y="{y - fs - 1}" width="{fmt(tl + 6)}" height="{lh - 2}" fill="{line_bg}" '
             f'style="animation:reveal {fmt(dur)}s steps({len(text)},end) {fmt(delay)}s forwards"/>'
         )
-        if style == "a":
-            # pulsing marker after the active line, hidden until the line is typed
+        if kind == "a":
             body.append(
-                f'<circle class="dot" cx="{fmt(x0 + tl + 16)}" cy="{y - 4}" r="4" fill="{t["hi"]}" opacity="0" '
+                f'<circle class="dot" cx="{fmt(x0 + tl + 16)}" cy="{y - 4}" r="4" fill="{t["green"]}" opacity="0" '
                 f'style="animation-delay:{fmt(delay + dur)}s"/>'
             )
-        if last:
-            cx = x0 + tl + 4
+        if kind == "r":
             body.append(
-                f'<rect class="cur" x="{fmt(cx)}" y="{y - 13}" width="9" height="16" fill="{t["hi"]}" opacity="0" '
+                f'<rect class="cur" x="{fmt(x0 + tl + 4)}" y="{y - 13}" width="9" height="16" fill="{t["blue"]}" opacity="0" '
                 f'style="animation-delay:{fmt(delay + dur)}s"/>'
             )
-
-    glow = ""
-    glow_attr = ""
-    if t["glow"]:
-        glow = (
-            '<filter id="glow" x="-5%" y="-5%" width="110%" height="110%">'
-            '<feGaussianBlur stdDeviation="1.6" result="b"/>'
-            '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
-        )
-        glow_attr = ' filter="url(#glow)"'
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer. Languages loaded: Pascal/Delphi, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online.">
-<defs>
-<style>{"".join(css)}</style>
-{glow}
-<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.4" fill="#000" opacity="{t["scan"]}"/></pattern>
-<radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="{0.45 if theme_name == "dark" else 0.12}"/></radialGradient>
-<clipPath id="screen"><rect x="10" y="10" width="{W - 20}" height="{H - 20}" rx="22"/></clipPath>
-</defs>
-<rect width="{W}" height="{H}" rx="28" fill="{t["bezel"]}"/>
-<g clip-path="url(#screen)">
-<rect x="10" y="10" width="{W - 20}" height="{H - 20}" fill="{t["bg"]}"/>
-<g{glow_attr}>
-{"".join(body)}
-</g>
-{"".join(covers)}
-<rect x="10" y="10" width="{W - 20}" height="{H - 20}" fill="url(#scan)"/>
-<rect x="10" y="10" width="{W - 20}" height="{H - 20}" fill="url(#vig)"/>
-</g>
+<defs><style>{"".join(css)}</style>{defs}</defs>
+{shapes}
+{title_el}
+<g>{"".join(body)}</g>
+<g clip-path="url(#win)">{"".join(covers)}</g>
 </svg>
 '''
     write(os.path.join(ASSETS, f"header-{theme_name}.svg"), svg)
@@ -270,12 +300,12 @@ def divider(theme_name, grid):
 
     parts = []
     # walls
-    parts.append(f'<g fill="{t["faint"]}">')
+    parts.append(f'<g fill="{t["wall"]}">')
     for (c, r) in sorted(walls):
         parts.append(f'<rect x="{c * CELL + 1}" y="{r * CELL + 1}" width="{CELL - 2}" height="{CELL - 2}"/>')
     parts.append("</g>")
     # visited
-    parts.append(f'<g class="vis" fill="{t["dim"]}">')
+    parts.append(f'<g class="vis" fill="{t["blue"]}">')
     for b in sorted(visit_buckets):
         for (c, r) in visit_buckets[b]:
             parts.append(
@@ -284,7 +314,7 @@ def divider(theme_name, grid):
             )
     parts.append("</g>")
     # path
-    parts.append(f'<g class="pth" fill="{t["hi"]}">')
+    parts.append(f'<g class="pth" fill="{t["green"]}">')
     for b in sorted(path_buckets):
         for (c, r) in path_buckets[b]:
             parts.append(
@@ -296,8 +326,8 @@ def divider(theme_name, grid):
     sx, sy = start[0] * CELL + CELL / 2, start[1] * CELL + CELL / 2
     gx, gy = goal[0] * CELL + CELL / 2, goal[1] * CELL + CELL / 2
     parts.append(
-        f'<circle class="m" cx="{sx}" cy="{sy}" r="4" fill="none" stroke="{t["fg"]}" stroke-width="1.5"/>'
-        f'<circle class="m" cx="{gx}" cy="{gy}" r="4" fill="{t["fg"]}"/>'
+        f'<circle class="m" cx="{sx}" cy="{sy}" r="4" fill="none" stroke="{t["yellow"]}" stroke-width="1.5"/>'
+        f'<circle class="m" cx="{gx}" cy="{gy}" r="4" fill="{t["red"]}"/>'
     )
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Animated A-star search expanding across a grid of obstacles and drawing the shortest path">
@@ -330,25 +360,29 @@ PROJECTS = [
 
 def card(theme_name, name, lang, desc):
     t = THEMES[theme_name]
-    W, H = 440, 176
+    W, H, bar = 440, 176, 32
     cw = 7.8  # font-size 13
     lines = textwrap.wrap(desc, 50)[:4]
-    ytitle = 34
     css = (
         f"text{{font-family:{FONT};font-size:13px;white-space:pre}}"
         "@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}"
         ".cur{animation:blink 1s steps(1) infinite}"
         "@media (prefers-reduced-motion:reduce){.cur{animation:none}}"
     )
+    defs, shapes = window(t, W, H, bar, rx=10)
+    # smaller dots for the card title bar
+    shapes = shapes.replace('r="6"', 'r="4.5"').replace(
+        'cx="20"', 'cx="16"').replace('cx="40"', 'cx="31"').replace('cx="60"', 'cx="46"')
+    lc = LANG_COLORS.get(lang, t["cyan"])
     out = [
-        f'<rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="10" fill="{t["bg"]}" stroke="{t["faint"]}" stroke-width="1.5"/>',
-        f'<rect x="0.75" y="0.75" width="{W - 1.5}" height="30" rx="10" fill="{t["bezel"]}"/>',
-        f'<rect x="0.75" y="20" width="{W - 1.5}" height="11" fill="{t["bezel"]}"/>',
-        f'<text x="16" y="21" fill="{t["hi"]}" font-weight="bold" textLength="{fmt((len(name) + 2) * cw)}" lengthAdjust="spacing">~/{escape(name)}</text>',
-        f'<text x="{W - 16 - (len(lang) + 6) * cw}" y="21" fill="{t["dim"]}" textLength="{fmt((len(lang) + 6) * cw)}" lengthAdjust="spacing">lang: {escape(lang)}</text>',
-        f'<text x="16" y="{ytitle + 22}" fill="{t["dim"]}" textLength="{fmt(len("$ describe") * cw)}" lengthAdjust="spacing">$ describe</text>',
+        f'<text x="64" y="21" textLength="{fmt((len(name) + 2) * cw)}" lengthAdjust="spacing">'
+        f'{tspans([("~/", "comment"), (name, "blue", True)], t)}</text>',
+        f'<circle cx="{W - 16 - len(lang) * cw - 12}" cy="16" r="4" fill="{lc}"/>',
+        f'<text x="{W - 16 - len(lang) * cw}" y="21" fill="{t["fg"]}" textLength="{fmt(len(lang) * cw)}" lengthAdjust="spacing">{escape(lang)}</text>',
+        f'<text x="16" y="{bar + 26}" textLength="{fmt(len("$ describe") * cw)}" lengthAdjust="spacing">'
+        f'{tspans([("$ ", "green"), ("describe", "blue")], t)}</text>',
     ]
-    y = ytitle + 46
+    y = bar + 50
     for ln in lines:
         out.append(
             f'<text x="16" y="{y}" fill="{t["fg"]}" textLength="{fmt(len(ln) * cw)}" lengthAdjust="spacing">{escape(ln)}</text>'
@@ -356,12 +390,13 @@ def card(theme_name, name, lang, desc):
         y += 20
     foot = "-rw-r--r--  yuseferi  public"
     out.append(
-        f'<text x="16" y="{H - 14}" fill="{t["dim"]}" textLength="{fmt(len(foot) * cw)}" lengthAdjust="spacing">{foot}</text>'
+        f'<text x="16" y="{H - 14}" fill="{t["comment"]}" textLength="{fmt(len(foot) * cw)}" lengthAdjust="spacing">{foot}</text>'
     )
-    out.append(f'<rect class="cur" x="{fmt(16 + len(foot) * cw + 8)}" y="{H - 25}" width="8" height="13" fill="{t["hi"]}"/>')
+    out.append(f'<rect class="cur" x="{fmt(16 + len(foot) * cw + 8)}" y="{H - 25}" width="8" height="13" fill="{t["blue"]}"/>')
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(name)} ({escape(lang)}): {escape(desc)}">
-<style>{css}</style>
+<defs><style>{css}</style>{defs}</defs>
+{shapes}
 {"".join(out)}
 </svg>
 '''
