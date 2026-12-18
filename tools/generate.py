@@ -175,7 +175,7 @@ def header(theme_name):
                 f'style="animation-delay:{fmt(delay + dur)}s"/>'
             )
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer. Languages loaded: Pascal, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online. AgenticOps: AI agent orchestrator.">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal boot sequence: Yusef Mohamadi, Senior Software Engineer and Solution Architect. Languages loaded: Pascal, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online. AgenticOps: AI agent orchestrator.">
 <defs><style>{"".join(css)}</style>{defs}</defs>
 {shapes}
 {title_el}
