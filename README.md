@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" alt="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer. Languages loaded: Pascal/Delphi, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online." width="100%">
+  <img src="assets/header-light.svg" alt="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer. Languages loaded: Pascal, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online." width="100%">
 </picture>
 
 </div>
@@ -18,7 +18,7 @@ since(yusef, 2002).
 degree(yusef, msc, software_engineering, 2007).
 degree(yusef, msc, artificial_intelligence, 2014).
 
-speaks(yusef, [pascal, delphi, c, cpp, php, java, python, go]).
+speaks(yusef, [pascal, c, cpp, php, java, python, go]).
 primary(yusef, go).
 
 polyglot(X)       :- speaks(X, Ls), length(Ls, N), N >= 6.
@@ -58,7 +58,7 @@ right_tool(Problem, Tool) :-
     :degrees ((:msc "Software Engineering"     :year 2007)
               (:msc "Artificial Intelligence"  :year 2014))
     :languages (:active  (go)
-                :fluent  (python java php c c++ pascal delphi))
+                :fluent  (python java php c c++ pascal))
     :focus   (distributed-systems
               llm-tooling
               developer-experience

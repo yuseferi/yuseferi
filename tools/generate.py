@@ -100,7 +100,7 @@ def window(t, W, H, bar, rx=12):
 HEADER_LINES = [
     ([("YUSEF-OS", "magenta", True), (" v2002.26", "orange"), ("   ", "fg"), ("(c) 2002-2026", "comment")], "n"),
     ([("$ ", "green"), ("boot", "blue"), (" --profile", "cyan"), (" yuseferi", "yellow")], "n"),
-    ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   lang/", "comment"), ("pascal-delphi", "blue")], "n"),
+    ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   lang/", "comment"), ("pascal", "blue")], "n"),
     ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   lang/", "comment"), ("c-cpp", "blue")], "n"),
     ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   lang/", "comment"), ("php", "blue")], "n"),
     ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   lang/", "comment"), ("java", "blue")], "n"),
@@ -173,7 +173,7 @@ def header(theme_name):
                 f'style="animation-delay:{fmt(delay + dur)}s"/>'
             )
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer. Languages loaded: Pascal/Delphi, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online.">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer. Languages loaded: Pascal, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online.">
 <defs><style>{"".join(css)}</style>{defs}</defs>
 {shapes}
 {title_el}
