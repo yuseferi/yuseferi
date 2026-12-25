@@ -7,9 +7,9 @@
 
 </div>
 
-I'm a Senior Software Engineer and Solution Architect working at Staff scope, and I've been writing production software since 2002. I hold an M.Sc. in Software Engineering (2007) and an M.Sc. in Artificial Intelligence (2014). The second one dates from before deep learning took over, when AI meant search, planning, knowledge representation and probabilistic reasoning.
+I'm a Senior Software Engineer and Solution Architect working at Staff scope. I've been writing production software since 2002, and I hold an M.Sc. in Software Engineering (2007) and an M.Sc. in Artificial Intelligence (2014). That second degree predates the current LLM era: think search trees, planning, knowledge representation and probabilistic reasoning.
 
-These days I work where the two meet: **solid engineering applied to AI systems**, and **AI used to make engineers more effective**. Go is my main language.
+These days I work at the intersection of **engineering AI systems** and **using AI to make engineers more effective**. Go is my main language; the debugger, profiler and a well-placed `grep` are still part of the stack.
 
 At Delivery Hero I designed **AgenticOps**, an AI agent orchestrator, and I lead its engineering. The team won first place at the company's Vendor AI Hackathon, out of 40 proposals, with a project that accelerates incident resolution.
 
@@ -28,12 +28,15 @@ leads_engineering(yusef, agentic_ops).
 polyglot(X)       :- speaks(X, Ls), length(Ls, N), N >= 6.
 cares_about(yusef, Y) :- member(Y, [distributed_systems, observability, llm_tooling, agentic_ops, search, planning]).
 
+% Not every problem needs a neural network.
 right_tool(Problem, Tool) :-
     member(Problem-Tool, [ routing-a_star, scheduling-constraints,
                            uncertainty-bayes, language-llm, logs-grep ]).
 
 ?- polyglot(yusef), primary(yusef, L).
 %  L = go.
+?- right_tool(logs, Tool).
+%  Tool = grep.
 ```
 
 <picture>
@@ -43,14 +46,20 @@ right_tool(Problem, Tool) :-
 
 ### Selected work
 
+`$ ls ~/projects --human-readable`
+
 <a href="https://github.com/yuseferi/opencode-litellm"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/opencode-litellm-dark.svg"><img src="assets/cards/opencode-litellm-light.svg" alt="opencode-litellm: OpenCode plugin for LiteLLM proxy with auto-detection and dynamic model discovery" width="49%"></picture></a>
+<a href="https://github.com/yuseferi/opencode-model-orchestrator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/opencode-model-orchestrator-dark.svg"><img src="assets/cards/opencode-model-orchestrator-light.svg" alt="opencode-model-orchestrator: route OpenCode V2 subagents to different models, guard tool calls and track estimated savings" width="49%"></picture></a>
 <a href="https://github.com/yuseferi/token-defrag"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/token-defrag-dark.svg"><img src="assets/cards/token-defrag-light.svg" alt="token-defrag: send less repeated context from Claude Code and OpenCode" width="49%"></picture></a>
-<a href="https://github.com/yuseferi/drawchi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/drawchi-dark.svg"><img src="assets/cards/drawchi-light.svg" alt="drawchi: local-first, versioned Excalidraw workspace" width="49%"></picture></a>
+<a href="https://github.com/yuseferi/drawchi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/drawchi-dark.svg"><img src="assets/cards/drawchi-light.svg" alt="drawchi: local-first Excalidraw workspace with version history, offline mode and GitHub or Google Drive sync" width="49%"></picture></a>
+<a href="https://github.com/yuseferi/ruhzeit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/ruhzeit-dark.svg"><img src="assets/cards/ruhzeit-light.svg" alt="ruhzeit, formerly Pausa: private break reminders, with meeting detection on macOS and Windows and Linux lite builds" width="49%"></picture></a>
 <a href="https://github.com/yuseferi/zax"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/zax-dark.svg"><img src="assets/cards/zax-light.svg" alt="zax: context-aware logging for Go with Uber Zap" width="49%"></picture></a>
 <a href="https://github.com/yuseferi/envyaml"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/envyaml-dark.svg"><img src="assets/cards/envyaml-light.svg" alt="envyaml: YAML config loader with environment-variable placeholders" width="49%"></picture></a>
-<a href="https://github.com/yuseferi/pausa"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/pausa-dark.svg"><img src="assets/cards/pausa-light.svg" alt="pausa: break reminder app for macOS built with Go and Wails" width="49%"></picture></a>
+<a href="https://github.com/yuseferi/scheduler"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/scheduler-dark.svg"><img src="assets/cards/scheduler-light.svg" alt="scheduler: distributed Go job scheduler with delayed tasks, retries and lease-based recovery" width="49%"></picture></a>
 
 ### AgenticOps, writing & talks
+
+`$ cat ~/notes/highlights.md`
 
 - [**Agentic Ops wins 1st place at Delivery Hero's Vendor AI Hackathon**](https://www.linkedin.com/posts/delivery-hero-se_big-shout-out-to-the-incredible-crowd-attending-activity-7469757050370228224-vQXr): 40 proposals, one team built to accelerate incident resolution
 - [**From a small productivity friction to a weekend open-source project: opencode-litellm**](https://www.linkedin.com/posts/yuseferi_github-yuseferiopencode-litellm-opencode-activity-7454487965944225793-La_J)
@@ -99,5 +108,6 @@ Login: yuseferi                   Name: Yusef Mohamadi
 Plan:  Senior Software Engineer, Solution Architect. Staff scope. Building since 2002. M.Sc. SE 2007, M.Sc. AI 2014.
 Link:  https://www.linkedin.com/in/yuseferi/
 Code:  https://github.com/yuseferi
+$ exit
 ```
 

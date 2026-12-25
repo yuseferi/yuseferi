@@ -52,7 +52,7 @@ THEMES = {
 }
 
 DOTS = ("#ff5f56", "#ffbd2e", "#27c93f")
-LANG_COLORS = {"Go": "#00ADD8", "TypeScript": "#3178c6"}
+LANG_COLORS = {"Go": "#00ADD8", "JavaScript": "#f1e05a", "TypeScript": "#3178c6"}
 
 
 def write(path, content):
@@ -347,16 +347,20 @@ def divider(theme_name, grid):
 PROJECTS = [
     ("opencode-litellm", "TypeScript",
      "OpenCode CLI (v1 and v2) and Desktop plugin for LiteLLM proxy, with auto-detection and dynamic model discovery."),
+    ("opencode-model-orchestrator", "JavaScript",
+     "Route OpenCode V2 subagents to different models, guard tool calls and track estimated savings."),
     ("token-defrag", "Go",
      "Send less repeated context from Claude Code and OpenCode. Live rewriting is opt-in. No telemetry."),
     ("drawchi", "Go",
-     "Every diagram, versioned. A local-first Excalidraw workspace with version history, conflict-safe sync and offline mode."),
+     "Local-first Excalidraw workspace with version history, offline mode and GitHub or Google Drive sync."),
+    ("ruhzeit", "Go",
+     "Formerly Pausa: private break reminders, with meeting detection on macOS and Windows/Linux lite builds."),
     ("zax", "Go",
      "Context-aware logging for Go. Carry Uber Zap fields across the whole request lifecycle via context.Context."),
     ("envyaml", "Go",
      "YAML configuration loader with environment-variable placeholders, so secrets stay out of your config files."),
-    ("pausa", "Go",
-     "Break reminder app for macOS built with Go and Wails. Take mindful breaks, protect your health."),
+    ("scheduler", "Go",
+     "Distributed job scheduler with delayed tasks, retries and lease-based recovery."),
 ]
 
 
