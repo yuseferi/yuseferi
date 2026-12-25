@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Generates the SVG assets (header, A* divider, project cards) for the profile README.
+"""Generates the header and A* divider for the profile README.
 
 Run from the repository root:  python3 tools/generate.py
+Project cards are generated separately by tools/refresh_projects.py.
 """
 import heapq
 import os
@@ -344,31 +345,11 @@ def divider(theme_name, grid):
 # Project cards
 # --------------------------------------------------------------------------
 
-PROJECTS = [
-    ("opencode-litellm", "TypeScript",
-     "OpenCode CLI (v1 and v2) and Desktop plugin for LiteLLM proxy, with auto-detection and dynamic model discovery."),
-    ("opencode-model-orchestrator", "JavaScript",
-     "Route OpenCode V2 subagents to different models, guard tool calls and track estimated savings."),
-    ("token-defrag", "Go",
-     "Send less repeated context from Claude Code and OpenCode. Live rewriting is opt-in. No telemetry."),
-    ("drawchi", "Go",
-     "Local-first Excalidraw workspace with version history, offline mode and GitHub or Google Drive sync."),
-    ("ruhzeit", "Go",
-     "Formerly Pausa: private break reminders, with meeting detection on macOS and Windows/Linux lite builds."),
-    ("zax", "Go",
-     "Context-aware logging for Go. Carry Uber Zap fields across the whole request lifecycle via context.Context."),
-    ("envyaml", "Go",
-     "YAML configuration loader with environment-variable placeholders, so secrets stay out of your config files."),
-    ("scheduler", "Go",
-     "Distributed job scheduler with delayed tasks, retries and lease-based recovery."),
-]
-
-
 def card(theme_name, name, lang, desc):
     t = THEMES[theme_name]
     W, H, bar = 440, 176, 32
     cw = 7.8  # font-size 13
-    lines = textwrap.wrap(desc, 50)[:4]
+    lines = textwrap.wrap(desc, 50, max_lines=3, placeholder="…")
     css = (
         f"text{{font-family:{FONT};font-size:13px;white-space:pre}}"
         "@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}"
@@ -400,7 +381,8 @@ def card(theme_name, name, lang, desc):
     )
     out.append(f'<rect class="cur" x="{fmt(16 + len(foot) * cw + 8)}" y="{H - 25}" width="8" height="13" fill="{t["blue"]}"/>')
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(name)} ({escape(lang)}): {escape(desc)}">
+    label = escape(f"{name} ({lang}): {desc}", {'"': '&quot;'})
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{label}">
 <defs><style>{css}</style>{defs}</defs>
 {shapes}
 {"".join(out)}
@@ -414,8 +396,6 @@ def main():
     for theme in THEMES:
         header(theme)
         divider(theme, grid)
-        for name, lang, desc in PROJECTS:
-            card(theme, name, lang, desc)
     print("generated assets in", ASSETS)
 
 

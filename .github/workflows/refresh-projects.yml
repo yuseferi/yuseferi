@@ -1,0 +1,36 @@
+name: Refresh featured projects
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-featured-projects
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test refresh
+        run: python3 -m unittest discover -s tools -p 'test_*.py'
+      - name: Refresh project cards
+        run: python3 tools/refresh_projects.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit changes
+        run: |
+          git add README.md assets/cards
+          if git diff --cached --quiet; then
+            echo "No project changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh featured project metadata"
+          git push
