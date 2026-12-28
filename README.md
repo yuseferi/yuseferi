@@ -44,6 +44,15 @@ right_tool(Problem, Tool) :-
   <img src="assets/astar-light.svg" alt="Animated A* search finding the shortest path across a grid of obstacles" width="100%">
 </picture>
 
+### AgenticOps, writing & talks
+
+`$ cat ~/notes/highlights.md`
+
+- [**Agentic Operations: Driving Speed and Efficiency with AI Orchestration**](https://www.linkedin.com/pulse/agentic-operations-driving-speed-efficiency-ai-yusef-mohamadi-x6muf): architecture, guardrails, evaluation, and production results
+- [**Speaker, HeyAI 2026**](https://www.youtube.com/watch?v=JRM2s3LbCCE): AI orchestration and agentic workflows for operations at scale
+- [**Agentic Ops wins 1st place at Delivery Hero's Vendor AI Hackathon**](https://www.linkedin.com/posts/delivery-hero-se_big-shout-out-to-the-incredible-crowd-attending-activity-7469757050370228224-vQXr): 40 proposals, one team built to accelerate incident resolution
+- [**From a small productivity friction to a weekend open-source project: opencode-litellm**](https://www.linkedin.com/posts/yuseferi_github-yuseferiopencode-litellm-opencode-activity-7454487965944225793-La_J)
+
 ### Selected work
 
 `$ ls ~/projects --human-readable`
@@ -58,14 +67,6 @@ right_tool(Problem, Tool) :-
 <a href="https://github.com/yuseferi/envyaml"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/envyaml-dark.svg"><img src="assets/cards/envyaml-light.svg" alt="envyaml: env Yaml is a configuration loader from Yaml file with enviromental variable that helps to have secret placeholders in yaml file." width="49%"></picture></a>
 <a href="https://github.com/yuseferi/scheduler"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/scheduler-dark.svg"><img src="assets/cards/scheduler-light.svg" alt="scheduler: Go-native distributed job scheduler with delayed tasks, batched Redis coordination, retries, lease-based recovery, and versioned queue partitioning." width="49%"></picture></a>
 <!-- PROJECTS:END -->
-
-### AgenticOps, writing & talks
-
-`$ cat ~/notes/highlights.md`
-
-- [**Agentic Ops wins 1st place at Delivery Hero's Vendor AI Hackathon**](https://www.linkedin.com/posts/delivery-hero-se_big-shout-out-to-the-incredible-crowd-attending-activity-7469757050370228224-vQXr): 40 proposals, one team built to accelerate incident resolution
-- [**From a small productivity friction to a weekend open-source project: opencode-litellm**](https://www.linkedin.com/posts/yuseferi_github-yuseferiopencode-litellm-opencode-activity-7454487965944225793-La_J)
-- [**Speaker, HeyAI 2026**](https://heyai.dev/): AI orchestration and agentic workflows for operations at scale
 
 <details>
 <summary><code>(describe 'yusef)</code></summary>
