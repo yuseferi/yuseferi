@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" alt="Terminal boot sequence: Yusef Mohamadi, Senior Software Engineer and Solution Architect. Languages loaded: Pascal, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online. AgenticOps: AI agent orchestrator." width="100%">
+  <img src="assets/header-light.svg" alt="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer and Solution Architect. Languages loaded: Pascal, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online. AgenticOps: AI agent orchestrator." width="100%">
 </picture>
 
 </div>
 
-I'm a Senior Software Engineer and Solution Architect working at Staff scope. I've been writing production software since 2002, and I hold an M.Sc. in Software Engineering (2007) and an M.Sc. in Artificial Intelligence (2014). That second degree predates the current LLM era: think search trees, planning, knowledge representation and probabilistic reasoning.
+I'm a Staff Software Engineer and Solution Architect. I've been writing production software since 2002, and I hold an M.Sc. in Software Engineering (2007) and an M.Sc. in Artificial Intelligence (2014). That second degree predates the current LLM era: think search trees, planning, knowledge representation and probabilistic reasoning.
 
 These days I work at the intersection of **engineering AI systems** and **using AI to make engineers more effective**. Go is my main language; the debugger, profiler and a well-placed `grep` are still part of the stack.
 
@@ -74,7 +74,7 @@ right_tool(Problem, Tool) :-
 ;; profile.lisp
 (defparameter *yusef*
   '(:name    "Yusef Mohamadi"
-    :role    (senior-software-engineer solution-architect)
+    :role    (staff-software-engineer solution-architect)
     :scope   staff
     :since   2002
     :degrees ((:msc "Software Engineering"     :year 2007)
@@ -107,7 +107,7 @@ right_tool(Problem, Tool) :-
 ```text
 $ finger yusef
 Login: yuseferi                   Name: Yusef Mohamadi
-Plan:  Senior Software Engineer, Solution Architect. Staff scope. Building since 2002. M.Sc. SE 2007, M.Sc. AI 2014.
+Plan:  Staff Software Engineer and Solution Architect. Building since 2002. M.Sc. SE 2007, M.Sc. AI 2014.
 Link:  https://www.linkedin.com/in/yuseferi/
 Code:  https://github.com/yuseferi
 $ exit
