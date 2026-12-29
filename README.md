@@ -2,22 +2,22 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" alt="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer and Solution Architect. Languages loaded: Pascal, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online. AgenticOps: AI agent orchestrator." width="100%">
+  <img src="assets/header-light.svg" alt="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer and Solution Architect. Languages loaded: Pascal, C/C++, PHP, Java, Python, Go (primary). B.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online. AgenticOps: AI agent orchestrator." width="100%">
 </picture>
 
 </div>
 
-I'm a Staff Software Engineer and Solution Architect. I've been writing production software since 2002, and I hold an M.Sc. in Software Engineering (2007) and an M.Sc. in Artificial Intelligence (2014). That second degree predates the current LLM era: think search trees, planning, knowledge representation and probabilistic reasoning.
+I'm a Staff Software Engineer and Solution Architect. I've been coding since 2002 and working in software engineering since 2008. I hold a B.Sc. in Software Engineering (2007) and an M.Sc. in Artificial Intelligence (2014). That second degree predates the current LLM era: think search trees, planning, knowledge representation and probabilistic reasoning.
 
 These days I work at the intersection of **engineering AI systems** and **using AI to make engineers more effective**. Go is my main language; the debugger, profiler and a well-placed `grep` are still part of the stack.
 
-At Delivery Hero I designed **AgenticOps**, an AI agent orchestrator, and I lead its engineering. The team won first place at the company's Vendor AI Hackathon, out of 40 proposals, with a project that accelerates incident resolution.
+At Delivery Hero I designed the architecture of **AgenticOps**, an AI agent orchestrator that teams can plug their own agent flows into. I lead its engineering, maintain it across teams, and am extending it to more teams and use cases. More than 30 teams use it, with 100+ agent flows and 30,000 messages per month, and it cut average incident investigation time from 5 hours to about 2 minutes. The team won first place at the company's Vendor AI Hackathon, out of 40 proposals, with a project that accelerates incident resolution.
 
 ```prolog
 % about.pl
 engineer(yusef).
 since(yusef, 2002).
-degree(yusef, msc, software_engineering, 2007).
+degree(yusef, bsc, software_engineering, 2007).
 degree(yusef, msc, artificial_intelligence, 2014).
 
 speaks(yusef, [pascal, c, cpp, php, java, python, go]).
@@ -53,6 +53,11 @@ right_tool(Problem, Tool) :-
 - [**Agentic Ops wins 1st place at Delivery Hero's Vendor AI Hackathon**](https://www.linkedin.com/posts/delivery-hero-se_big-shout-out-to-the-incredible-crowd-attending-activity-7469757050370228224-vQXr): 40 proposals, one team built to accelerate incident resolution
 - [**From a small productivity friction to a weekend open-source project: opencode-litellm**](https://www.linkedin.com/posts/yuseferi_github-yuseferiopencode-litellm-opencode-activity-7454487965944225793-La_J)
 
+### Medium
+
+- [**Engineering the Context Window: Lessons from Building TokenDefrag**](https://medium.com/@yuseferi/engineering-the-context-window-lessons-from-building-tokendefrag-456e9a6e11aa)
+- [**How much does Claude Code spend rereading its own context?**](https://medium.com/@yuseferi/how-much-does-claude-code-spend-rereading-its-own-context-0ea2a52e07b6)
+
 ### Selected work
 
 `$ ls ~/projects --human-readable`
@@ -78,7 +83,7 @@ right_tool(Problem, Tool) :-
     :role    (staff-software-engineer solution-architect)
     :scope   staff
     :since   2002
-    :degrees ((:msc "Software Engineering"     :year 2007)
+    :degrees ((:bsc "Software Engineering"     :year 2007)
               (:msc "Artificial Intelligence"  :year 2014))
     :languages (:active  (go)
                 :fluent  (python java php c c++ pascal))
@@ -108,8 +113,9 @@ right_tool(Problem, Tool) :-
 ```text
 $ finger yusef
 Login: yuseferi                   Name: Yusef Mohamadi
-Plan:  Staff Software Engineer and Solution Architect. Building since 2002. M.Sc. SE 2007, M.Sc. AI 2014.
+Plan:  Staff Software Engineer and Solution Architect. Coding since 2002. B.Sc. SE 2007, M.Sc. AI 2014.
 Link:  https://www.linkedin.com/in/yuseferi/
+Blog:  https://medium.com/@yuseferi
 Code:  https://github.com/yuseferi
 $ exit
 ```

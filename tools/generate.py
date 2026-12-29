@@ -109,7 +109,7 @@ HEADER_LINES = [
       (" ............ ", "comment"), ("classic AI, ML", "yellow")], "n"),
     ([("[", "comment"), ("ACTIVE", "green", True), ("]", "comment"), (" lang/", "comment"), ("go", "blue", True),
       (" ................ ", "comment"), ("primary", "yellow", True)], "a"),
-    ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   degree/", "comment"), ("msc-software-engineering", "blue"),
+    ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   degree/", "comment"), ("bsc-software-engineering", "blue"),
       (" ..... ", "comment"), ("2007", "orange")], "n"),
     ([("[ ", "comment"), ("OK", "green", True), (" ]", "comment"), ("   degree/", "comment"), ("msc-artificial-intelligence", "blue"),
       (" ... ", "comment"), ("2014", "orange")], "n"),
@@ -176,7 +176,7 @@ def header(theme_name):
                 f'style="animation-delay:{fmt(delay + dur)}s"/>'
             )
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer and Solution Architect. Languages loaded: Pascal, C/C++, PHP, Java, Python, Go (primary). M.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online. AgenticOps: AI agent orchestrator.">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal boot sequence: Yusef Mohamadi, Staff Software Engineer and Solution Architect. Languages loaded: Pascal, C/C++, PHP, Java, Python, Go (primary). B.Sc. in Software Engineering 2007. M.Sc. in Artificial Intelligence 2014. LLM tooling online. AgenticOps: AI agent orchestrator.">
 <defs><style>{"".join(css)}</style>{defs}</defs>
 {shapes}
 {title_el}
