@@ -11,7 +11,7 @@ I'm a Staff Software Engineer and Solution Architect. I've been coding since 200
 
 These days I work at the intersection of **engineering AI systems** and **using AI to make engineers more effective**. Go is my main language; the debugger, profiler and a well-placed `grep` are still part of the stack.
 
-At Delivery Hero I designed the architecture of **AgenticOps**, an AI agent orchestrator that teams can plug their own agent flows into. I lead its engineering, maintain it across teams, and am extending it to more teams and use cases. More than 30 teams use it, with 100+ agent flows and 30,000 messages per month, and it cut average incident investigation time from 5 hours to about 2 minutes. The team won first place at the company's Vendor AI Hackathon, out of 40 proposals, with a project that accelerates incident resolution.
+At Delivery Hero I designed the architecture of **AgenticOps**, an AI agent orchestrator that teams can plug their own agent flows into. I lead its engineering, maintain it across teams, and am extending it to more teams and use cases. Teams use it for incident investigation, operations support across services, PR review with context, a feature flag catalogue, and a knowledge base covering their services. The team won first place at the company's Vendor AI Hackathon, out of 40 proposals, with a project that accelerates incident resolution.
 
 ```prolog
 % about.pl
